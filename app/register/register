@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import API from "@/lib/api";
+
+export default function RegisterPage() {
+  const router = useRouter();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  async function register() {
+    try {
+      const res = await API.post("/auth/register", {
+        name,
+        email,
+        password,
+      });
+
+      localStorage.setItem("token", res.data.token);
+
+      router.push("/dashboard");
+    } catch (err) {
+      alert("Register error");
+    }
+  }
+
+  return (
+    <div className="h-screen flex items-center justify-center">
+      <div className="space-y-4 border p-8 rounded">
+        <h1 className="text-xl font-bold">Register</h1>
+
+        <input
+          placeholder="Name"
+          onChange={(e) => setName(e.target.value)}
+          className="border p-2 w-full"
+        />
+
+        <input
+          placeholder="Email"
+          onChange={(e) => setEmail(e.target.value)}
+          className="border p-2 w-full"
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          onChange={(e) => setPassword(e.target.value)}
+          className="border p-2 w-full"
+        />
+
+        <button
+          onClick={register}
+          className="bg-black text-white px-4 py-2 w-full"
+        >
+          Register
+        </button>
+      </div>
+    </div>
+  );
+}
